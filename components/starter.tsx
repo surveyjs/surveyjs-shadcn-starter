@@ -1,8 +1,9 @@
 "use client"
 
 import { useCallback, useState } from "react"
-import { toast } from "sonner"
+import type { SurveyModel } from "survey-core"
 
+import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { EditJsonPanel } from "@/components/edit-json-panel"
 import { SurveyForm } from "@/components/survey-form"
@@ -39,22 +40,57 @@ const demoData = {
   acceptTerms: true,
 }
 
+type Completed = { data: Record<string, unknown>; survey: SurveyModel }
+
 export function Starter() {
   const [definition, setDefinition] = useState<object>(shipped)
-  const handleComplete = useCallback(() => toast("Response captured"), [])
+  const [completed, setCompleted] = useState<Completed | null>(null)
+  const handleComplete = useCallback(
+    (data: Record<string, unknown>, survey: SurveyModel) =>
+      setCompleted({ data, survey }),
+    []
+  )
+
+  function startOver() {
+    completed?.survey.clear() // clears the answers and returns to the first page
+    setCompleted(null)
+  }
+
+  function apply(next: object) {
+    setDefinition(next)
+    setCompleted(null) // a new definition is a new survey
+  }
 
   return (
     <div className="flex flex-col gap-4">
       <Card>
-        <CardContent>
+        <CardContent className="flex flex-col gap-6">
           <SurveyForm
             definition={definition}
             onComplete={handleComplete}
             prefillData={demoData}
           />
+          {completed && (
+            <section
+              aria-label="Response"
+              className="flex flex-col gap-3 border-t pt-6"
+            >
+              <h2 className="font-heading text-base font-medium">Response</h2>
+              <pre className="max-h-96 overflow-auto rounded-lg bg-muted p-4 font-mono text-xs">
+                <code>{JSON.stringify(completed.data, null, 2)}</code>
+              </pre>
+              <p className="text-sm text-muted-foreground">
+                Your API call goes in <code>handleComplete()</code> in{" "}
+                <code>components/survey-form.tsx</code>.
+              </p>
+              <Button className="self-start" onClick={startOver}>
+                Start over
+              </Button>
+            </section>
+          )}
         </CardContent>
       </Card>
-      <EditJsonPanel shipped={shipped} onApply={setDefinition} />
+      <EditJsonPanel shipped={shipped} onApply={apply} />
     </div>
   )
 }

@@ -47,7 +47,7 @@ import { SurveyForm } from "@/components/survey-form"
 
 Pass `prefillData` (answers keyed by question name, defined outside the component so it stays the same object) to add a "Prefill demo data" button that fills the current page; the starter page does this. Without it there is no button.
 
-Saving the response is yours to wire: the handler in `survey-form.tsx` marks the spot — see [SurveyJS backend integration](https://surveyjs.io/backend-integration).
+Saving the response is yours to wire: `handleComplete()` in `survey-form.tsx` is the one place a completed response leaves the form, and marks the spot — see [SurveyJS backend integration](https://surveyjs.io/backend-integration).
 
 **Another shadcn style** changes one import in `survey-form.tsx`, `survey-core/themes/adapters/shadcn-<style>.css`, where `<style>` is the `style` in your `components.json`:
 

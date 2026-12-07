@@ -15,7 +15,8 @@ export function SurveyForm({
   prefillData,
 }: {
   definition?: object
-  onComplete?: (data: Record<string, unknown>) => void
+  /** Called with the response once the respondent completes the form. `survey.clear()` starts it over. */
+  onComplete?: (data: Record<string, unknown>, survey: SurveyModel) => void
   /** Adds a "Prefill demo data" button that fills the current page. Pass a stable object. */
   prefillData?: Record<string, unknown>
 }) {
@@ -27,17 +28,26 @@ export function SurveyForm({
     return m
   }, [definition])
 
+  // The completion handler: the one place a finished response leaves the form.
   useEffect(() => {
-    const handler = (sender: SurveyModel) => {
-      console.log(sender.data)
-      onComplete?.(sender.data)
+    const handleComplete = (sender: SurveyModel) => {
+      const data = sender.data
+      console.log("Survey response:", data)
 
-      // Your API: load the definition and post the response here — see https://surveyjs.io/backend-integration
-      // const definition = await fetch("/api/surveys/checkout").then((r) => r.json())
-      // await fetch("/api/responses", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sender.data) })
+      // ▼ Your API call goes here: POST the response to your own backend.
+      //   See https://surveyjs.io/backend-integration
+      // fetch("/api/responses", {
+      //   method: "POST",
+      //   headers: { "Content-Type": "application/json" },
+      //   body: JSON.stringify(data),
+      // })
+      // To show "Saving… / Saved / Error" in the form, take the handler's second
+      // argument and call options.showSaveInProgress(), showSaveSuccess(), showSaveError().
+
+      onComplete?.(data, sender)
     }
-    model.onComplete.add(handler)
-    return () => model.onComplete.remove(handler)
+    model.onComplete.add(handleComplete)
+    return () => model.onComplete.remove(handleComplete)
   }, [model, onComplete])
 
   useEffect(() => {
