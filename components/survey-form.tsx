@@ -25,6 +25,11 @@ export function SurveyForm({
   const model = useMemo(() => {
     const m = new Model(definition)
     m.applyTheme({ isPanelless: true })
+    // Next is the primary action on every page, as Complete already is (shadcn's
+    // default button); Previous keeps the bar's bordered style (shadcn's outline).
+    m.navigationBar.getActionById("sv-nav-next").appearance = {
+      mode: "primary",
+    }
     return m
   }, [definition])
 
