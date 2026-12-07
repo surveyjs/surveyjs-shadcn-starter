@@ -6,6 +6,7 @@ import type { Question, SurveyModel } from "survey-core"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { EditJsonPanel } from "@/components/edit-json-panel"
+import { SiteHeader } from "@/components/site-header"
 import { SurveyForm } from "@/components/survey-form"
 import shipped from "@/survey.json"
 
@@ -90,35 +91,39 @@ export function Starter() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <Card>
-        <CardContent className="flex flex-col gap-6">
-          <SurveyForm
-            definition={definition}
-            onComplete={handleComplete}
-            onModelCreated={addPrefillButton} // DEMO ONLY: delete with the block above
-          />
-          {completed && (
-            <section
-              aria-label="Response"
-              className="flex flex-col gap-3 border-t pt-6"
-            >
-              <h2 className="font-heading text-base font-medium">Response</h2>
-              <pre className="max-h-96 overflow-auto rounded-lg bg-muted p-4 font-mono text-xs">
-                <code>{JSON.stringify(completed.data, null, 2)}</code>
-              </pre>
-              <p className="text-sm text-muted-foreground">
-                Your API call goes in <code>handleComplete()</code> in{" "}
-                <code>components/survey-form.tsx</code>.
-              </p>
-              <Button className="self-start" onClick={startOver}>
-                Start over
-              </Button>
-            </section>
-          )}
-        </CardContent>
-      </Card>
-      <EditJsonPanel shipped={shipped} onApply={apply} />
-    </div>
+    <>
+      <SiteHeader>
+        <EditJsonPanel shipped={shipped} onApply={apply} />
+      </SiteHeader>
+      <main className="flex-1">
+        <Card>
+          <CardContent className="flex flex-col gap-6">
+            <SurveyForm
+              definition={definition}
+              onComplete={handleComplete}
+              onModelCreated={addPrefillButton} // DEMO ONLY: delete with the block above
+            />
+            {completed && (
+              <section
+                aria-label="Response"
+                className="flex flex-col gap-3 border-t pt-6"
+              >
+                <h2 className="font-heading text-base font-medium">Response</h2>
+                <pre className="max-h-96 overflow-auto rounded-lg bg-muted p-4 font-mono text-xs">
+                  <code>{JSON.stringify(completed.data, null, 2)}</code>
+                </pre>
+                <p className="text-sm text-muted-foreground">
+                  Your API call goes in <code>handleComplete()</code> in{" "}
+                  <code>components/survey-form.tsx</code>.
+                </p>
+                <Button className="self-start" onClick={startOver}>
+                  Start over
+                </Button>
+              </section>
+            )}
+          </CardContent>
+        </Card>
+      </main>
+    </>
   )
 }

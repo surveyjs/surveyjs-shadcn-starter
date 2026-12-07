@@ -6,10 +6,14 @@ import { lintSurvey, type ILintFinding } from "survey-core/linter"
 
 import { Button } from "@/components/ui/button"
 import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible"
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import { Textarea } from "@/components/ui/textarea"
 
 /** HTML autofill's section tokens, which the `autocomplete` property's choice list does not spell out. */
@@ -85,38 +89,56 @@ export function EditJsonPanel({
   }
 
   return (
-    <Collapsible className="flex flex-col gap-2">
-      <CollapsibleTrigger
-        render={<Button variant="outline" className="self-start" />}
-      >
+    // Non-modal, docked right, no overlay: the form stays visible and usable beside
+    // the editor, so an applied change shows up next to the JSON that made it.
+    // Clicking the form does not close it; the × button and Escape do.
+    <Sheet modal={false} disablePointerDismissal>
+      <SheetTrigger render={<Button variant="outline" />}>
         Edit JSON
-      </CollapsibleTrigger>
-      <CollapsibleContent className="flex flex-col gap-2">
+      </SheetTrigger>
+      <SheetContent
+        side="right"
+        showOverlay={false}
+        className="data-[side=right]:w-full data-[side=right]:sm:max-w-lg"
+      >
+        <SheetHeader>
+          <SheetTitle>Edit JSON</SheetTitle>
+          <SheetDescription>
+            Apply rebuilds the form from this definition. Nothing is saved:
+            reload and it is gone.
+          </SheetDescription>
+        </SheetHeader>
         <Textarea
           aria-label="Survey JSON"
           spellCheck={false}
-          className="[field-sizing:fixed] h-96 font-mono text-xs md:text-xs"
+          className="mx-4 [field-sizing:fixed] min-h-0 w-auto flex-1 font-mono text-xs md:text-xs"
           value={text}
           onChange={(e) => setText(e.target.value)}
         />
-        <div className="flex gap-2">
-          <Button onClick={apply}>Apply</Button>
-          <Button variant="outline" onClick={reset}>
-            Reset
-          </Button>
-        </div>
-        {error && <p className="text-sm text-destructive">{error}</p>}
-        {findings && (
-          <ul className="text-sm text-muted-foreground">
-            {findings.length === 0 && <li>Applied. No lint findings.</li>}
-            {findings.map((f, i) => (
-              <li key={i}>
-                {f.severity} · {f.message}
-              </li>
-            ))}
-          </ul>
-        )}
-      </CollapsibleContent>
-    </Collapsible>
+        <SheetFooter className="mt-0 pt-0">
+          <div className="flex gap-2">
+            <Button onClick={apply}>Apply</Button>
+            <Button variant="outline" onClick={reset}>
+              Reset
+            </Button>
+          </div>
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
+          {findings && (
+            <ul className="max-h-32 overflow-auto text-sm text-muted-foreground">
+              {findings.length === 0 && <li>Applied. No lint findings.</li>}
+              {findings.map((f, i) => (
+                <li key={i}>
+                  {f.severity} · {f.message}
+                </li>
+              ))}
+            </ul>
+          )}
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
   )
 }
