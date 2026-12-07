@@ -337,6 +337,84 @@
       "title": "Review",
       "elements": [
         {
+          "type": "matrixdynamic",
+          "name": "reviewItems",
+          "valueName": "items",
+          "title": "Items",
+          "readOnly": true,
+          "allowAddRows": false,
+          "allowRemoveRows": false,
+          "columns": [
+            {
+              "name": "product",
+              "title": "Product",
+              "cellType": "dropdown",
+              "minWidth": "16rem",
+              "choices": [
+                {
+                  "value": "tee",
+                  "text": "Organic cotton tee — $28"
+                },
+                {
+                  "value": "hoodie",
+                  "text": "Heavyweight hoodie — $64"
+                },
+                {
+                  "value": "cap",
+                  "text": "Canvas cap — $22"
+                },
+                {
+                  "value": "tote",
+                  "text": "Tote bag — $18"
+                }
+              ]
+            },
+            {
+              "name": "quantity",
+              "title": "Qty",
+              "cellType": "text",
+              "inputType": "number",
+              "width": "5.5rem",
+              "minWidth": "5.5rem"
+            },
+            {
+              "name": "lineTotal",
+              "title": "Line total",
+              "cellType": "expression",
+              "width": "6.5rem",
+              "expression": "{row.quantity} * iif({row.product} = 'tee', 28, iif({row.product} = 'hoodie', 64, iif({row.product} = 'cap', 22, iif({row.product} = 'tote', 18, 0))))",
+              "displayStyle": "currency",
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "type": "expression",
+          "name": "reviewSubtotal",
+          "title": "Subtotal",
+          "expression": "{subtotal}",
+          "displayStyle": "currency",
+          "currency": "USD"
+        },
+        {
+          "type": "expression",
+          "name": "shippingCost",
+          "title": "Shipping",
+          "startWithNewLine": false,
+          "expression": "iif({shippingMethod} = 'express', 12, iif({shippingMethod} = 'overnight', 29, 0))",
+          "displayStyle": "currency",
+          "currency": "USD"
+        },
+        {
+          "type": "expression",
+          "name": "reviewTotal",
+          "title": "Total",
+          "startWithNewLine": false,
+          "expression": "{subtotal} + {shippingCost}",
+          "displayStyle": "currency",
+          "currency": "USD"
+        },
+        {
           "type": "expression",
           "name": "reviewEmail",
           "title": "Email",
@@ -346,21 +424,13 @@
           "type": "expression",
           "name": "reviewShipTo",
           "title": "Ship to",
-          "expression": "iif({fullName} notempty, {fullName} + ', ' + {city}, '—')"
+          "expression": "iif({fullName} notempty, {fullName} + ', ' + {address1} + iif({address2} notempty, ', ' + {address2}, '') + ', ' + {city} + iif({state} notempty, ', ' + {state}, '') + ' ' + {zip}, '—')"
         },
         {
           "type": "expression",
           "name": "reviewBillTo",
           "title": "Bill to",
-          "expression": "iif({billingSameAsShipping} = false and {billingAddress1} notempty, {billingAddress1} + ', ' + {billingCity}, 'Same as shipping')"
-        },
-        {
-          "type": "expression",
-          "name": "reviewTotal",
-          "title": "Order total",
-          "expression": "{subtotal} + iif({shippingMethod} = 'express', 12, iif({shippingMethod} = 'overnight', 29, 0))",
-          "displayStyle": "currency",
-          "currency": "USD"
+          "expression": "iif({billingSameAsShipping} = false, iif({billingFullName} notempty, {billingFullName} + ', ' + {billingAddress1} + iif({billingAddress2} notempty, ', ' + {billingAddress2}, '') + ', ' + {billingCity} + iif({billingState} notempty, ', ' + {billingState}, '') + ' ' + {billingZip}, '—'), 'Same as shipping')"
         },
         {
           "type": "comment",
