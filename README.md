@@ -45,7 +45,7 @@ import { SurveyForm } from "@/components/survey-form"
 <SurveyForm onComplete={(data) => console.log(data)} />
 ```
 
-Pass `prefillData` (answers keyed by question name, defined outside the component so it stays the same object) to add a "Prefill demo data" button that fills the current page; the starter page does this. Without it there is no button.
+To customize the survey model — add an event handler or a navigation button — pass `onModelCreated`, a stable function that receives the model and may return a cleanup. The starter page uses it for its "Prefill demo data" button, which lives in one block marked `DEMO ONLY` in `components/starter.tsx`; delete that block (and the line it feeds) in your app.
 
 Saving the response is yours to wire: `handleComplete()` in `survey-form.tsx` is the one place a completed response leaves the form, and marks the spot — see [SurveyJS backend integration](https://surveyjs.io/backend-integration).
 

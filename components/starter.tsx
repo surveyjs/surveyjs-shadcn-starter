@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useState } from "react"
-import type { SurveyModel } from "survey-core"
+import type { Question, SurveyModel } from "survey-core"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -9,9 +9,14 @@ import { EditJsonPanel } from "@/components/edit-json-panel"
 import { SurveyForm } from "@/components/survey-form"
 import shipped from "@/survey.json"
 
-// Answers for "Prefill demo data", keyed by question name. Billing differs from
+// ── DEMO ONLY: delete this block in your app ──────────────────────────────────
+// (and the `onModelCreated={addPrefillButton}` line it feeds, further down)
+//
+// A "Prefill demo data" button that fills only the CURRENT page, on purpose: the
+// visitor still steps through the form and still meets validation on the pages
+// they did not prefill. Answers are keyed by question name; billing differs from
 // shipping, so filling the Payment page shows the conditional billing address.
-const demoData = {
+const demoData: Record<string, unknown> = {
   items: [
     { product: "hoodie", quantity: 1 },
     { product: "tee", quantity: 2 },
@@ -39,6 +44,29 @@ const demoData = {
   orderNotes: "Please leave the package with the concierge.",
   acceptTerms: true,
 }
+
+function addPrefillButton(survey: SurveyModel) {
+  const id = "sv-prefill-demo"
+  survey.addNavigationItem({
+    id,
+    title: "Prefill demo data",
+    // A ghost button pushed to the far end of the bar: a demo helper, not a step in the form.
+    appearance: { style: "neutral", mode: "tertiary", showBorder: false },
+    css: "ms-auto",
+    action: () => {
+      const onThisPage = new Set(
+        survey.currentPage.questions.map((q: Question) => q.getValueName())
+      )
+      survey.mergeData(
+        Object.fromEntries(
+          Object.entries(demoData).filter(([name]) => onThisPage.has(name))
+        )
+      )
+    },
+  })
+  return () => survey.navigationBar.removeActionById(id)
+}
+// ── end DEMO ONLY ─────────────────────────────────────────────────────────────
 
 type Completed = { data: Record<string, unknown>; survey: SurveyModel }
 
@@ -68,7 +96,7 @@ export function Starter() {
           <SurveyForm
             definition={definition}
             onComplete={handleComplete}
-            prefillData={demoData}
+            onModelCreated={addPrefillButton} // DEMO ONLY: delete with the block above
           />
           {completed && (
             <section
