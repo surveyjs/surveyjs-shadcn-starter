@@ -24,7 +24,11 @@ export function SurveyForm({
   // inline callback from the parent does not wipe the answers typed so far.
   const model = useMemo(() => {
     const m = new Model(definition)
-    m.applyTheme({ isPanelless: true })
+    // No applyTheme(): the shadcn adapter stylesheet is panelless already
+    // (--sjs2-is-panelless: true): questions sit on the card's own surface and only
+    // real panels keep the <Card> outline. survey-core's own panelless defaults
+    // (applyTheme({ isPanelless: true, cssVariables: {} })) would override the
+    // adapter's spacing inline, e.g. the gap above error messages.
     // Next is the primary action on every page, as Complete already is (shadcn's
     // default button); Previous keeps the bar's bordered style (shadcn's outline).
     m.navigationBar.getActionById("sv-nav-next").appearance = {

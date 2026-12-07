@@ -123,6 +123,13 @@
   max-width: 12rem;
 }
 
+/* survey-core underlines the basic survey header with a 2px brand-colored rule (a box-shadow on
+   .sd-container-modern__title that no theme variable controls). On a card it reads as a progress
+   bar. Remove it here until survey-core puts it behind a variable or drops it in panelless mode. */
+.sd-root-modern .sd-title.sd-container-modern__title {
+  box-shadow: none;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
