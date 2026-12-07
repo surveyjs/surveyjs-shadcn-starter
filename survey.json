@@ -205,7 +205,8 @@
           "type": "boolean",
           "name": "billingSameAsShipping",
           "title": "Billing address is the same as shipping",
-          "defaultValue": true
+          "defaultValue": true,
+          "displayMode": "checkbox"
         },
         {
           "type": "panel",
@@ -371,7 +372,9 @@
           "type": "boolean",
           "name": "acceptTerms",
           "title": "I agree to the terms of sale",
-          "isRequired": true
+          "displayMode": "checkbox",
+          "requireTrue": true,
+          "requireTrueErrorText": "Please accept the terms of sale to place your order."
         }
       ]
     }
