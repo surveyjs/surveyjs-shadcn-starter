@@ -130,6 +130,16 @@
   box-shadow: none;
 }
 
+/* A floor for the survey body, about the height of the Shipping page, so stepping between the
+   regular pages does not resize the card; the step list stretches with it, and longer pages
+   (Review, a separate billing address) still grow it. On the body rather than the card, so the
+   step list reaches the bottom. From md up: on phones the step list is a dropdown. */
+@media (min-width: 48rem) {
+  .sd-root-modern .sd-body {
+    min-height: 48rem;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
