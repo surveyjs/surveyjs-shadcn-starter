@@ -392,7 +392,6 @@
               "title": "Line total",
               "cellType": "expression",
               "width": "6.5rem",
-              "expression": "{row.quantity} * iif({row.product} = 'tee', 28, iif({row.product} = 'hoodie', 64, iif({row.product} = 'cap', 22, iif({row.product} = 'tote', 18, 0))))",
               "displayStyle": "currency",
               "currency": "USD"
             }
