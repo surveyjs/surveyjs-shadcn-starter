@@ -304,6 +304,7 @@
           "type": "panel",
           "name": "cardPanel",
           "title": "Card details",
+          "description": "Demo only. In a real app, use your payment provider's hosted card fields; card data should never reach your own server.",
           "visibleIf": "{paymentMethod} = 'card'",
           "elements": [
             {

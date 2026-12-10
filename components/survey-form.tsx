@@ -9,6 +9,9 @@ import "survey-core/themes/adapters/shadcn-base-nova.css" // ← the one line to
 // Built in the SurveyJS form builder — https://surveyjs.io/create-free-survey — edit the file or replace it.
 import survey from "@/survey.json"
 
+/** Answers removed from the response before it leaves the form (see handleComplete). */
+const CARD_FIELDS = new Set(["cardNumber", "cardExpiry", "cardCvc"])
+
 export function SurveyForm({
   definition = survey,
   onComplete,
@@ -40,7 +43,11 @@ export function SurveyForm({
   // The completion handler: the one place a finished response leaves the form.
   useEffect(() => {
     const handleComplete = (sender: SurveyModel) => {
-      const data = sender.data
+      // The card fields are there to demo masked inputs. Real card data belongs in your
+      // payment provider's hosted fields and must never reach your server, so drop it here.
+      const data = Object.fromEntries(
+        Object.entries(sender.data).filter(([name]) => !CARD_FIELDS.has(name))
+      )
       console.log("Survey response:", data)
 
       // ▼ Your API call goes here: POST the response to your own backend.
