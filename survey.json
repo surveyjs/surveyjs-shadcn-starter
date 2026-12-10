@@ -25,6 +25,7 @@
         {
           "type": "matrixdynamic",
           "name": "items",
+          "valueName": "items",
           "title": "Items",
           "isRequired": true,
           "minRowCount": 1,
@@ -347,53 +348,17 @@
       "title": "Review",
       "elements": [
         {
-          "type": "matrixdynamic",
+          "type": "paneldynamic",
           "name": "reviewItems",
           "valueName": "items",
           "title": "Items",
-          "readOnly": true,
-          "allowAddRows": false,
-          "allowRemoveRows": false,
-          "columns": [
+          "allowAddPanel": false,
+          "allowRemovePanel": false,
+          "templateElements": [
             {
-              "name": "product",
-              "title": "Product",
-              "cellType": "dropdown",
-              "minWidth": "16rem",
-              "choices": [
-                {
-                  "value": "tee",
-                  "text": "Organic cotton tee — $28"
-                },
-                {
-                  "value": "hoodie",
-                  "text": "Heavyweight hoodie — $64"
-                },
-                {
-                  "value": "cap",
-                  "text": "Canvas cap — $22"
-                },
-                {
-                  "value": "tote",
-                  "text": "Tote bag — $18"
-                }
-              ]
-            },
-            {
-              "name": "quantity",
-              "title": "Qty",
-              "cellType": "text",
-              "inputType": "number",
-              "width": "5.5rem",
-              "minWidth": "5.5rem"
-            },
-            {
-              "name": "lineTotal",
-              "title": "Line total",
-              "cellType": "expression",
-              "width": "6.5rem",
-              "displayStyle": "currency",
-              "currency": "USD"
+              "type": "html",
+              "name": "reviewItem",
+              "html": "<div style=\"display:flex;justify-content:space-between;gap:1rem\"><span>{panel.product} × {panel.quantity}</span><span>{panel.lineTotal}</span></div>"
             }
           ]
         },
