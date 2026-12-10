@@ -7,6 +7,16 @@
   "widthMode": "responsive",
   "questionErrorLocation": "bottom",
   "clearInvisibleValues": "onComplete",
+  "calculatedValues": [
+    {
+      "name": "shipTo",
+      "expression": "iif({fullName} notempty, {fullName} + ', ' + {address1} + iif({address2} notempty, ', ' + {address2}, '') + ', ' + {city} + iif({state} notempty, ', ' + {state}, '') + ' ' + {zip}, '—')"
+    },
+    {
+      "name": "billTo",
+      "expression": "iif({billingFullName} notempty, {billingFullName} + ', ' + {billingAddress1} + iif({billingAddress2} notempty, ', ' + {billingAddress2}, '') + ', ' + {billingCity} + iif({billingState} notempty, ', ' + {billingState}, '') + ' ' + {billingZip}, '—')"
+    }
+  ],
   "pages": [
     {
       "name": "cart",
@@ -390,47 +400,43 @@
         },
         {
           "type": "expression",
-          "name": "reviewSubtotal",
-          "title": "Subtotal",
-          "expression": "{subtotal}",
-          "displayStyle": "currency",
-          "currency": "USD"
-        },
-        {
-          "type": "expression",
           "name": "shippingCost",
-          "title": "Shipping",
-          "startWithNewLine": false,
+          "visible": false,
+          "clearIfInvisible": "none",
           "expression": "iif({shippingMethod} = 'express', 12, iif({shippingMethod} = 'overnight', 29, 0))",
           "displayStyle": "currency",
           "currency": "USD"
         },
         {
           "type": "expression",
-          "name": "reviewTotal",
-          "title": "Total",
-          "startWithNewLine": false,
+          "name": "total",
+          "visible": false,
+          "clearIfInvisible": "none",
           "expression": "{subtotal} + {shippingCost}",
           "displayStyle": "currency",
           "currency": "USD"
         },
         {
-          "type": "expression",
+          "type": "html",
+          "name": "reviewTotals",
+          "html": "<p>Subtotal: {subtotal}<br>Shipping: {shippingCost}<br><strong>Total: {total}</strong></p>"
+        },
+        {
+          "type": "html",
           "name": "reviewEmail",
-          "title": "Email",
-          "expression": "{email}"
+          "html": "<p><strong>Email</strong><br>{email}</p>"
         },
         {
-          "type": "expression",
+          "type": "html",
           "name": "reviewShipTo",
-          "title": "Ship to",
-          "expression": "iif({fullName} notempty, {fullName} + ', ' + {address1} + iif({address2} notempty, ', ' + {address2}, '') + ', ' + {city} + iif({state} notempty, ', ' + {state}, '') + ' ' + {zip}, '—')"
+          "html": "<p><strong>Ship to</strong><br>{shipTo}</p>"
         },
         {
-          "type": "expression",
+          "type": "html",
           "name": "reviewBillTo",
-          "title": "Bill to",
-          "expression": "iif({billingSameAsShipping} = false, iif({billingFullName} notempty, {billingFullName} + ', ' + {billingAddress1} + iif({billingAddress2} notempty, ', ' + {billingAddress2}, '') + ', ' + {billingCity} + iif({billingState} notempty, ', ' + {billingState}, '') + ' ' + {billingZip}, '—'), 'Same as shipping')"
+          "visibleIf": "{billingSameAsShipping} = false",
+          "startWithNewLine": false,
+          "html": "<p><strong>Bill to</strong><br>{billTo}</p>"
         },
         {
           "type": "comment",
