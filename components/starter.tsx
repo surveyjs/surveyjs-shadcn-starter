@@ -8,7 +8,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { EditJsonPanel } from "@/components/edit-json-panel"
 import { SiteHeader } from "@/components/site-header"
 import { SurveyForm } from "@/components/survey-form"
-import shipped from "@/survey.json"
+import shipped from "@/components/checkout-survey.json"
 
 // ── DEMO ONLY: delete this block in your app ──────────────────────────────────
 // (and the `onModelCreated={addPrefillButton}` line it feeds, further down)

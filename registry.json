@@ -7,12 +7,12 @@
       "name": "survey-form",
       "type": "registry:block",
       "title": "SurveyJS form",
-      "description": "A multi-step form rendered by SurveyJS from survey.json and themed by your shadcn tokens.",
+      "description": "A multi-step checkout form rendered by SurveyJS from checkout-survey.json and themed by your shadcn tokens.",
       "dependencies": ["survey-core", "survey-react-ui"],
       "registryDependencies": [],
       "files": [
         { "path": "components/survey-form.tsx", "type": "registry:component" },
-        { "path": "survey.json", "type": "registry:file", "target": "survey.json" }
+        { "path": "components/checkout-survey.json", "type": "registry:component" }
       ]
     }
   ]

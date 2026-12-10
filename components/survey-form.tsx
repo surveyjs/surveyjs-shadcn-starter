@@ -7,7 +7,7 @@ import "survey-core/survey-core.css"
 import "survey-core/themes/adapters/shadcn-base-nova.css" // ← the one line to change for another shadcn style
 
 // Built in the SurveyJS form builder — https://surveyjs.io/create-free-survey — edit the file or replace it.
-import survey from "@/survey.json"
+import survey from "./checkout-survey.json"
 
 /** Answers removed from the response before it leaves the form (see handleComplete). */
 const CARD_FIELDS = new Set(["cardNumber", "cardExpiry", "cardCvc"])
