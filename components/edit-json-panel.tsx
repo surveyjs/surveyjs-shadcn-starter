@@ -83,7 +83,9 @@ export function EditJsonPanel({
 
   function reset() {
     setText(JSON.stringify(shipped, null, 2))
-    onApply(shipped)
+    // A fresh copy of the shipped definition, so the form is rebuilt (answers and the
+    // completed state cleared) even when the shipped definition is already the one showing.
+    onApply(structuredClone(shipped))
     setError(null)
     setFindings(null)
   }
