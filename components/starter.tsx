@@ -95,6 +95,10 @@ export function Starter() {
       <SiteHeader>
         <EditJsonPanel shipped={shipped} onApply={apply} />
       </SiteHeader>
+      <p className="text-sm text-muted-foreground">
+        This form is a JSON file. Edit it and the form changes, styled by your
+        shadcn tokens.
+      </p>
       <main className="flex-1">
         <Card>
           <CardContent className="flex flex-col gap-6">
