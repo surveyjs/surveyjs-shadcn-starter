@@ -1,0 +1,1 @@
+The SurveyJS checkout form in a shadcn/ui app: the Cart step with two items and line totals, the left half in the light theme and the right half in the dark theme.
