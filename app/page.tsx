@@ -6,7 +6,10 @@ export default function Page() {
       {/* The header and the form share state (Edit JSON), so <Starter /> renders both. */}
       <Starter />
       <footer className="text-xs text-muted-foreground">
-        <a href="https://app.demos.surveyjs.io" className="hover:underline">
+        <a
+          href="https://app.demos.surveyjs.io/?utm_source=shadcn-starter&utm_medium=demo&utm_campaign=shadcn"
+          className="hover:underline"
+        >
           More SurveyJS examples
         </a>
         {" · "}

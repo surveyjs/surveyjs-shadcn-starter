@@ -8,7 +8,7 @@ shadcn/ui forms you can change without redeploying. The form is JSON loaded at r
 npx shadcn@latest add https://shadcn.demos.surveyjs.io/r/survey-form.json
 ```
 
-A fresh `shadcn init` project (Next.js App Router, Tailwind 4, the `base-nova` style) with one addition: a multi-step checkout form — a cart with a dynamic matrix and computed totals, contact, shipping, payment, review — rendered by [SurveyJS](https://surveyjs.io) from `components/checkout-survey.json`. The form takes its colors, radius and spacing from your shadcn tokens through the adapter stylesheet that ships in `survey-core`, and follows the light/dark toggle.
+A fresh `shadcn init` project (Next.js App Router, Tailwind 4, the `base-nova` style) with one addition: a multi-step checkout form — a cart with a dynamic matrix and computed totals, contact, shipping, payment, review — rendered by [SurveyJS](https://surveyjs.io/?utm_source=shadcn-starter&utm_medium=readme&utm_campaign=shadcn) from `components/checkout-survey.json`. The form takes its colors, radius and spacing from your shadcn tokens through the adapter stylesheet that ships in `survey-core`, and follows the light/dark toggle.
 
 ## Quick start
 
@@ -31,7 +31,7 @@ No environment variables, no database, no keys.
 
 ## First thing to try: edit `checkout-survey.json`
 
-The form is plain JSON in `components/checkout-survey.json`, next to the component that renders it. Change a title, add a question, and the page reloads with it. To design a form visually, build it in the [SurveyJS form builder](https://surveyjs.io/create-free-survey) and paste its JSON over `checkout-survey.json`.
+The form is plain JSON in `components/checkout-survey.json`, next to the component that renders it. Change a title, add a question, and the page reloads with it. To design a form visually, build it in the [SurveyJS form builder](https://surveyjs.io/create-free-survey?utm_source=shadcn-starter&utm_medium=readme&utm_campaign=shadcn) and paste its JSON over `checkout-survey.json`.
 
 The **Edit JSON** button in the header opens a side panel that does the same in the browser: apply a changed definition, see the linter's findings, reset to the shipped one. It keeps nothing — reload and it is gone.
 
@@ -51,7 +51,7 @@ import { SurveyForm } from "@/components/survey-form"
 
 To customize the survey model — add an event handler or a navigation button — pass `onModelCreated`, a stable function that receives the model and may return a cleanup. The starter page uses it for its "Prefill demo data" button, which lives in one block marked `DEMO ONLY` in `components/starter.tsx`; delete that block (and the line it feeds) in your app.
 
-Saving the response is yours to wire: `handleComplete()` in `survey-form.tsx` is the one place a completed response leaves the form, and marks the spot — see [SurveyJS backend integration](https://surveyjs.io/backend-integration).
+Saving the response is yours to wire: `handleComplete()` in `survey-form.tsx` is the one place a completed response leaves the form, and marks the spot — see [SurveyJS backend integration](https://surveyjs.io/backend-integration?utm_source=shadcn-starter&utm_medium=readme&utm_campaign=shadcn).
 
 **Another shadcn style** changes one import in `survey-form.tsx`, `survey-core/themes/adapters/shadcn-<style>.css`, where `<style>` is the `style` in your `components.json`:
 
@@ -83,9 +83,9 @@ A starter people clone should install what was tested: `package-lock.json` is ke
 
 This starter stays one page and one form. Anything bigger has a home already:
 
-- [The full SurveyJS demo](https://app.demos.surveyjs.io) — Survey Creator, PDF Generator, Dashboard and many more forms.
+- [The full SurveyJS demo](https://app.demos.surveyjs.io/?utm_source=shadcn-starter&utm_medium=readme&utm_campaign=shadcn) — Survey Creator, PDF Generator, Dashboard and many more forms.
 - [The MIT demo application](https://github.com/surveyjs/surveyjs-demo-mit) — a complete app built on the MIT-licensed libraries only.
-- [Server integration](https://surveyjs.io/backend-integration) — storing definitions and responses in your own backend.
+- [Server integration](https://surveyjs.io/backend-integration?utm_source=shadcn-starter&utm_medium=readme&utm_campaign=shadcn) — storing definitions and responses in your own backend.
 
 ## License
 
