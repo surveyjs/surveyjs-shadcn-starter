@@ -1,6 +1,12 @@
 # surveyjs-shadcn-starter
 
-SurveyJS in a shadcn/ui app — a themed multi-step form, ready to start from. MIT.
+shadcn/ui forms you can change without redeploying. The form is JSON loaded at runtime, styled by your own shadcn tokens. MIT.
+
+[![The checkout form's Cart step, left half in the light theme and right half in the dark theme](app/opengraph-image.png)](https://shadcn.demos.surveyjs.io)
+
+```bash
+npx shadcn@latest add https://shadcn.demos.surveyjs.io/r/survey-form.json
+```
 
 A fresh `shadcn init` project (Next.js App Router, Tailwind 4, the `base-nova` style) with one addition: a multi-step checkout form — a cart with a dynamic matrix and computed totals, contact, shipping, payment, review — rendered by [SurveyJS](https://surveyjs.io) from `components/checkout-survey.json`. The form takes its colors, radius and spacing from your shadcn tokens through the adapter stylesheet that ships in `survey-core`, and follows the light/dark toggle.
 
@@ -35,8 +41,6 @@ The **Edit JSON** button in the header opens a side panel that does the same in 
 npx shadcn@latest add https://shadcn.demos.surveyjs.io/r/survey-form.json
 ```
 
-> The host is not live yet. Until it is, run `npm run build && npm start` here and add from `http://localhost:3000/r/survey-form.json`.
-
 The item installs two files into your components directory — `survey-form.tsx` and the form definition it imports, `checkout-survey.json` — and two npm packages, `survey-core` and `survey-react-ui`. It adds no shadcn component. It reports completion through its `onComplete` prop:
 
 ```tsx
@@ -52,6 +56,24 @@ Saving the response is yours to wire: `handleComplete()` in `survey-form.tsx` is
 **Another shadcn style** changes one import in `survey-form.tsx`, `survey-core/themes/adapters/shadcn-<style>.css`, where `<style>` is the `style` in your `components.json`:
 
 `default`, `new-york`, `base-nova`, `base-vega`, `base-maia`, `base-lyra`, `base-mira`, `base-luma`, `base-sera`, `base-rhea`.
+
+## Load the form from your API
+
+The definition does not have to ship with the app. Fetch it in a server component and pass it as `definition`:
+
+```tsx
+import { SurveyForm } from "@/components/survey-form"
+
+export default async function Page() {
+  const res = await fetch("https://your-api.example.com/forms/checkout", {
+    cache: "no-store",
+  })
+  if (!res.ok) throw new Error("Could not load the form definition")
+  return <SurveyForm definition={await res.json()} />
+}
+```
+
+`cache: "no-store"` matters: without it Next.js can prerender the page at build time, and a changed definition would need a redeploy. Responses are still sent from `handleComplete()` in `survey-form.tsx`.
 
 ## Dependency policy
 
