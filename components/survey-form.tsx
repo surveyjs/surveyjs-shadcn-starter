@@ -1,13 +1,17 @@
 "use client"
 
 import { useEffect, useMemo } from "react"
-import { Model, type SurveyModel } from "survey-core"
+import { Model, setupThemeAdapter, type SurveyModel } from "survey-core"
 import { Survey } from "survey-react-ui"
 import "survey-core/survey-core.css"
 import "survey-core/themes/adapters/shadcn-base-nova.css" // ← the one line to change for another shadcn style
 
 // Built in the SurveyJS form builder — https://surveyjs.io/create-free-survey — edit the file or replace it.
 import survey from "./checkout-survey.json"
+
+// Once, before any Model is created: sets the survey defaults the shadcn adapter
+// stylesheet is laid out for (descriptions under the input, errors below it).
+setupThemeAdapter("shadcn")
 
 /** Answers removed from the response before it leaves the form (see handleComplete). */
 const CARD_FIELDS = new Set(["cardNumber", "cardExpiry", "cardCvc"])
