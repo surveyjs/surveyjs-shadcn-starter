@@ -38,7 +38,7 @@
               "title": "Product",
               "cellType": "dropdown",
               "isRequired": true,
-              "minWidth": "16rem",
+              "minWidth": "11rem",
               "choices": [
                 {
                   "value": "tee",
