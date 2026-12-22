@@ -7,7 +7,8 @@
       "name": "survey-form",
       "type": "registry:block",
       "title": "SurveyJS form",
-      "description": "A multi-step checkout form rendered by SurveyJS from checkout-survey.json and themed by your shadcn tokens.",
+      "description": "A multi-step form rendered from JSON at runtime, with conditional logic, dynamic rows and calculated totals, themed by your shadcn tokens.",
+      "docs": "Render <SurveyForm /> where the form should appear.\nEdit checkout-survey.json, next to survey-form.tsx, to change the form.\nIf `style` in components.json is not base-nova, change the adapter import in survey-form.tsx to shadcn-<style>.css.",
       "dependencies": ["survey-core", "survey-react-ui"],
       "registryDependencies": [],
       "files": [
