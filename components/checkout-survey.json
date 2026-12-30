@@ -112,8 +112,7 @@
           "maskType": "pattern",
           "maskSettings": {
             "pattern": "+1 (999) 999-9999"
-          },
-          "placeholder": "+1 (___) ___-____"
+          }
         }
       ]
     },
